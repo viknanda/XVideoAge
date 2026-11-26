@@ -54,3 +54,20 @@ python3 shortcut/build_shortcut.py --version all
 # Build and sign for public sharing (or use people-who-know-me for personal use)
 python3 shortcut/build_shortcut.py --version all --sign --sign-mode anyone
 ```
+
+---
+
+## Android App (`android/`)
+
+A lightweight, zero-dependency Kotlin app that adds **Video Age** to the Android Share Sheet (`ACTION_SEND`) and renders a floating verdict dialog right over the X app:
+
+- **v1 mode (default, no API key):** Decodes Snowflakes + fetches FxTwitter, with an optional **Google Lens** button that opens in your browser (sign in to Google in your browser for best results).
+- **v2 mode (optional Gemini API key):** Toggle **Enable v2 Web Date Check** in the app's Settings and enter your Google AI Studio Gemini API key (with Cloud Billing enabled; you are responsible for your own usage & cost management). Tap **Revert to v1 (Clear Key)** anytime to switch back.
+
+### Build & Test Android Locally (requires JDK 17 + Android SDK)
+```bash
+cd android
+gradle test
+gradle assembleDebug
+```
+GitHub Actions (`.github/workflows/android.yml`) also runs unit tests and builds the debug APK automatically on push.
