@@ -62,7 +62,12 @@ python3 shortcut/build_shortcut.py --version all --sign --sign-mode anyone
 A lightweight, zero-dependency Kotlin app that adds **Video Age** to the Android Share Sheet (`ACTION_SEND`) and renders a floating verdict dialog right over the X app:
 
 - **v1 mode (default, no API key):** Decodes Snowflakes + fetches FxTwitter, with an optional **Google Lens** button that opens in your browser (sign in to Google in your browser for best results).
-- **v2 mode (optional Gemini API key):** Toggle **Enable v2 Web Date Check** in the app's Settings and enter your Google AI Studio Gemini API key (with Cloud Billing enabled; you are responsible for your own usage & cost management). Tap **Revert to v1 (Clear Key)** anytime to switch back.
+- **v2 mode (optional Gemini API key):** Open the **Video Age** app from your app drawer, toggle **Enable v2 Web Date Check (Gemini)** ON, and enter your Google AI Studio Gemini API key (requires **Google Cloud Billing enabled**; you are responsible for your own usage & cost management). Tap **Revert to v1 (Clear Key)** anytime to switch back.
+
+### Install APK (No Local Build Required)
+1. Open the repository's **Actions** tab → latest **Android CI** run → download the **`XVideoAge-debug-apk`** artifact.
+2. Unzip and tap the `.apk` on your Android phone to install (allow *"Install unknown apps"* if prompted).
+3. In the **X** app, tap **Share → Video Age** on any video post.
 
 ### Build & Test Android Locally (requires JDK 17 + Android SDK)
 ```bash
