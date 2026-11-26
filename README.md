@@ -1,10 +1,10 @@
 # X Video Age
 
-Check how old an embedded X/Twitter video really is—available both as **Apple Shortcuts** (no Xcode required) and as a **native iOS Share Extension**.
+Check how old an embedded X/Twitter video really is—right from the iOS/macOS Share Sheet using **Apple Shortcuts**. Adding either `.shortcut` file to your Apple Account automatically syncs it across your iPhone, iPad, and Mac.
 
 ---
 
-## Apple Shortcuts (No Xcode Required)
+## Apple Shortcuts
 
 Two versions live in [`shortcut/`](shortcut/):
 
@@ -22,50 +22,35 @@ Two versions live in [`shortcut/`](shortcut/):
 - **Prerequisites:**
   - You need your own **Google AI Studio Gemini API key** with **Google Cloud Billing enabled** (Google Search grounding requires a billed tier).
   - **You are responsible for your own API usage and cost management** (setting a low Google Cloud budget alert is recommended).
-  - When importing the Shortcut, iOS will prompt you once for your Gemini API key (you can also leave it blank to skip the web check and fall back to Snowflake/FxTwitter).
+  - When importing the Shortcut, iOS/macOS will prompt you once for your Gemini API key (you can also leave it blank to skip the web check and fall back to Snowflake/FxTwitter).
 
-### Rebuild or Sign Locally
+---
+
+## How it works
+
+1. **Share from X** → Tap **Video Age** in the Share Sheet.
+2. **Original age detection** (no X API key required):
+   - Fetches public post metadata (`api.fxtwitter.com`, or `cdn.syndication.twimg.com` in the Swift core) to find the video thumbnail / source ID and any quoted post.
+   - Decodes 64-bit Twitter/X Snowflake IDs for:
+     - `source_status_id_str` / video media Snowflake ID (when the video file was originally uploaded to X)
+     - Quoted-post videos
+   - In **v2**, optionally queries **Gemini Flash + Google Search Grounding** for an earlier web appearance and prioritizes that date.
+   - Falls back instantaneously to the post's Snowflake timestamp if offline.
+3. **Color-coded verdict**:
+   - **Green** (`< 7d`): Today / Seems Fresh...
+   - **Blue** (`7d – 3mo`): Recent
+   - **Amber** (`3mo – 1y`): Months Old / Aging
+   - **Red** (`1y+`): Old Video
+   - Automatically flags **Recycled videos** when the underlying video is older than the post sharing it.
+
+---
+
+## Rebuild or Sign Locally
+
 ```bash
 # Build and validate both v1 and v2
 python3 shortcut/build_shortcut.py --version all
 
 # Build and sign for public sharing (or use people-who-know-me for personal use)
 python3 shortcut/build_shortcut.py --version all --sign --sign-mode anyone
-```
-
----
-
-## iOS Share Extension (Xcode)
-
-A lightweight, zero-dependency iOS Share Extension that floats a compact, color-coded age overlay over the official X app.
-
-### How it works
-
-1. **Share from X** → Tap **Video Age** in the iOS Share Sheet.
-2. **Original age detection** (no X API key required):
-   - Fetches public embed metadata from X's syndication endpoint (`cdn.syndication.twimg.com`) with `api.fxtwitter.com` as a fallback.
-   - Decodes 64-bit Twitter/X Snowflake IDs for:
-     - `source_status_id_str` (when a post embeds a video from an older tweet)
-     - The video's own media Snowflake ID (when the video file was originally uploaded to X)
-     - Quoted-post videos
-   - Falls back instantaneously to the post's Snowflake timestamp if offline.
-3. **Color-coded overlay**:
-   - **Green** (`< 7d`): Fresh
-   - **Blue** (`7d – 3mo`): Recent
-   - **Amber** (`3mo – 1y`): Months Old
-   - **Red** (`1y+`): Old Video
-   - Automatically flags **Recycled videos** when the embedded video is > 7 days older than the post sharing it.
-
-### Install on your iPhone (2 minutes)
-
-1. Open `XVideoAge.xcodeproj` in **Xcode**.
-2. Select both targets (**XVideoAge** and **XVideoAgeShare**) → **Signing & Capabilities** → choose your Apple ID under **Team** (free Apple ID works).
-3. If needed, make the Bundle Identifier unique (e.g. `com.<yourname>.XVideoAge` and `com.<yourname>.XVideoAge.Share`).
-4. Connect your iPhone and press **Run (⌘R)** on the **XVideoAge** scheme.
-5. In the X app, tap **Share** on any video post → tap **Video Age** (tap **Edit Actions…** to pin it to the top).
-
-### Run unit tests
-
-```bash
-swift test
 ```
