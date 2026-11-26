@@ -1,6 +1,6 @@
 # X Video Age
 
-Check how old an embedded X/Twitter video really is—right from the iOS/macOS Share Sheet using **Apple Shortcuts**. Adding either `.shortcut` file to your Apple Account automatically syncs it across your iPhone, iPad, and Mac.
+Check how old an embedded X/Twitter video really is -- right from the Share Sheet using **Apple Shortcuts** or a side-loaded **Android APK**.
 
 ---
 
